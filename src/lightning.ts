@@ -55,7 +55,7 @@ async function processImageData(url: string, action): Promise<any> {
     if (checker.isValid(view)) {
       try {
         return action(checker, view);
-      } catch (ShortOfBytesError) {
+      } catch {
         // If the image is too short, we'll try to read the whole image.
         return action(checker, await getDataViewFromUrl(url, true));
       }
