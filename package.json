@@ -1,7 +1,7 @@
 {
   "name": "@rtiodev/lightning-image",
   "author": "Rafael Meneses <meneses.tio@gmail.com> (https://rtio.dev/)",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "license": "GPL-3.0",
   "description": "Get lightning fast information about images with little resources.",
   "repository": {
@@ -13,6 +13,12 @@
   },
   "homepage": "https://github.com/rtio/lightning-image#readme",
   "main": "dist/lightning-image.js",
+  "types": "dist/lightning.d.ts",
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
   "keywords": [
     "image",
     "lightning",
@@ -40,7 +46,8 @@
     "build:prod": "webpack --mode production",
     "build": "webpack --mode development",
     "lint": "eslint 'src/**/*.{ts,tsx}'",
-    "lint:fix": "eslint 'src/**/*.{ts,tsx}' --fix"
+    "lint:fix": "eslint 'src/**/*.{ts,tsx}' --fix",
+    "prepublishOnly": "npm run build:prod"
   },
   "lint-staged": {
     "*.ts": [
